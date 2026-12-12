@@ -1,11 +1,11 @@
 # SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation
 
-[[https://img.shields.io/badge/Project-Page-0b6e4f]](https://blinleaf.github.io/spavla/)
-[[https://img.shields.io/badge/arXiv-2612.11628-b31b1b]](https://arxiv.org/abs/2612.11628)
-[[https://img.shields.io/badge/Blog-Post-1d4ed8]](https://blinleaf.github.io/blog/2026/spavla/)
-[[https://img.shields.io/badge/Benchmark-SimplerEnv--Spatial-24292e]](https://github.com/blinleaf/SimplerEnv-Spatial)
-[[https://img.shields.io/badge/Dataset-ManiSpatial--565K-f59e0b]](https://huggingface.co/datasets/binwang02/ManiSpatial-565K)
-[[https://img.shields.io/badge/Models-SpaVLA--6B-ffd21e]](https://huggingface.co/binwang02/SpaVLA-6B)
+[![Project Page](assets/badges/project.svg)](https://blinleaf.github.io/spavla/)
+[![arXiv 2612.11628](assets/badges/arxiv.svg)](https://arxiv.org/abs/2612.11628)
+[![Blog Post](assets/badges/blog.svg)](https://blinleaf.github.io/blog/2026/spavla/)
+[![Benchmark: SimplerEnv-Spatial](assets/badges/benchmark.svg)](https://github.com/blinleaf/SimplerEnv-Spatial)
+[![Dataset: ManiSpatial-565K](assets/badges/dataset.svg)](https://huggingface.co/datasets/binwang02/ManiSpatial-565K)
+[![Models: SpaVLA-6B](assets/badges/models.svg)](https://huggingface.co/binwang02/SpaVLA-6B)
 
 Official code repository for **SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation**.
 
