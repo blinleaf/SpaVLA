@@ -7,6 +7,8 @@
 [![Dataset: ManiSpatial-565K](assets/badges/dataset.svg)](https://huggingface.co/datasets/binwang02/ManiSpatial-565K)
 [![Models: SpaVLA-6B](assets/badges/models.svg)](https://huggingface.co/binwang02/SpaVLA-6B)
 
+![SpaVLA teaser](assets/teaser.jpg)
+
 Official code repository for **SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation**.
 
 ## Release Status
