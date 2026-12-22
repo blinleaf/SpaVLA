@@ -212,12 +212,12 @@ Each task score is the success rate over 72 trials. `SRef` and `SRsn` average th
 
 ### Action decoding
 
-The launcher selects the first row. For a [standalone server](#inference), use the settings for your simulator.
+The launcher selects the first row. Google Robot uses the same action table in both environments. For a [standalone server](#inference), use the settings for your simulator.
 
 | Environment | `--stats` | `--answer-mode` |
 | --- | --- | --- |
 | SimplerEnv-Spatial · Google | `stats/google_robot_bf16.npz` | `first_frame_fixed` |
-| SimplerEnv · Google VM/VA | `stats/google_robot_stats.json` | `action_only` |
+| SimplerEnv · Google VM/VA | `stats/google_robot_bf16.npz` | `action_only` |
 | SimplerEnv · WidowX | `stats/widowx_bridge_stats.json` | `action_only` |
 
-For SimplerEnv-Spatial, the [Google Robot decoder](Qwen3-VL/qwen-vl-finetune/scripts/prepare_google_action_table.py) maps BF16 predictions to controller actions using the training and inference quantiles. It rounds the six pose components to FP32 before converting their ranges and decodes gripper openness using the inference bounds.
+The [Google Robot decoder](Qwen3-VL/qwen-vl-finetune/scripts/prepare_google_action_table.py) maps BF16 predictions to controller actions using the training and inference quantiles. It rounds the six pose components to FP32 before converting their ranges and decodes gripper openness using the inference bounds.

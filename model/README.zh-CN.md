@@ -212,12 +212,12 @@ bash run.sh score /path/to/eval-XXXXXXXX
 
 ### 动作解码
 
-一键评测默认使用第一行。[单独启动服务](#inference)时，按仿真环境选择统计文件和推理模式。
+一键评测默认使用第一行。Google Robot 在两个环境中共用同一份动作解码表。[单独启动服务](#inference)时，按仿真环境选择统计文件和推理模式。
 
 | Environment | `--stats` | `--answer-mode` |
 | --- | --- | --- |
 | SimplerEnv-Spatial · Google | `stats/google_robot_bf16.npz` | `first_frame_fixed` |
-| SimplerEnv · Google VM/VA | `stats/google_robot_stats.json` | `action_only` |
+| SimplerEnv · Google VM/VA | `stats/google_robot_bf16.npz` | `action_only` |
 | SimplerEnv · WidowX | `stats/widowx_bridge_stats.json` | `action_only` |
 
-在 SimplerEnv-Spatial 中，[Google Robot 解码器](Qwen3-VL/qwen-vl-finetune/scripts/prepare_google_action_table.py) 根据训练和推理分位数把 BF16 预测转换为控制器动作。六个位姿分量先按训练范围还原并舍入到 FP32，再转换到控制器范围。夹爪开合值直接按推理范围解码。
+[Google Robot 解码器](Qwen3-VL/qwen-vl-finetune/scripts/prepare_google_action_table.py) 根据训练和推理分位数把 BF16 预测转换为控制器动作。六个位姿分量先按训练范围还原并舍入到 FP32，再转换到控制器范围。夹爪开合值直接按推理范围解码。
