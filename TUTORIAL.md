@@ -2,19 +2,19 @@
 
 [Home](README.md) · English · [简体中文](TUTORIAL.zh-CN.md)
 
-[Paths](#paths) · [Downloads](#downloads) · [Inference](#image) · [Training](#train) · [Evaluation](#eval) · [Scene graphs](#bridge) · [Troubleshooting](#problems)
+[Paths](#paths) · [Downloads](#downloads) · [Inference](#image) · [ManiSpatial-565K](#train) · [SimplerEnv-Spatial](#eval) · [Scene graphs](#bridge) · [Troubleshooting](#problems)
 
 <a id="inputs"></a>
 ## Pick a starting point
 
-Run the commands from the directory containing `run.sh` on a Linux workstation or GPU server. Choose one task. The model, simulator and data pipelines have separate environments.
+Run these commands from the repository root on Linux.
 
 | Goal | Prepare once | Run |
 | --- | --- | --- |
-| [Try a prediction](#image) | [Model environment](model/README.md#setup) and SpaVLA-6B. The sample image is included. | `bash run.sh demo` |
-| [Fine-tune on ManiSpatial-565K](#train) | SpaVLA-6B and all three ManiSpatial-565K splits | `bash run.sh train` |
-| [Test in simulation](#eval) | Inference weights and [SimplerEnv-Spatial](model/README.md#sim-setup) | `bash run.sh eval-smoke` |
-| [Process a recording](#bridge) | Bridge v3.0 split and [graph services](scene_graph_pipeline/README.md#services) | `bash run.sh graph` |
+| [Predict on a frame](#image) | [Model setup](model/README.md#setup) and SpaVLA-6B | `bash run.sh demo` |
+| [Fine-tune on ManiSpatial-565K](#train) | SpaVLA-6B and [all three splits](#downloads) | `bash run.sh train` |
+| [Evaluate on SimplerEnv-Spatial](#eval) | SpaVLA-6B and [simulator setup](model/README.md#sim-setup) | `bash run.sh eval` |
+| [Build a scene graph](#bridge) | Bridge v3.0 and [graph services](scene_graph_pipeline/README.md#services) | `bash run.sh graph` |
 
 <a id="paths"></a>
 ## Set your paths once
@@ -67,11 +67,9 @@ bash run.sh train
 The launcher uses 8 GPUs by default and saves a checkpoint every 1,000 steps. Set `NPROC_PER_NODE` to match your GPU count. See [training settings and checkpoint loading](model/README.md#training).
 
 <a id="eval"></a>
-## Test the policy in simulation
+## Evaluate on SimplerEnv-Spatial
 
-To test your own policy, use the [independent benchmark](https://github.com/blinleaf/SimplerEnv-Spatial).
-
-To test SpaVLA, after [installing SimplerEnv-Spatial](model/README.md#sim-setup), check all 20 tasks with two simulator steps per task.
+[Connect your policy](https://github.com/blinleaf/SimplerEnv-Spatial) or [set up the simulator](model/README.md#sim-setup) for SpaVLA. The quick check runs two steps on each of the 20 tasks.
 
 ```bash
 bash run.sh eval-smoke

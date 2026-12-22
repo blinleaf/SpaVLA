@@ -2,19 +2,19 @@
 
 [首页](README.zh-CN.md) · [English](TUTORIAL.md) · 简体中文
 
-[本地路径](#paths) · [下载](#downloads) · [推理](#image) · [训练](#train) · [评测](#eval) · [场景图](#bridge) · [常见问题](#problems)
+[本地路径](#paths) · [下载](#downloads) · [推理](#image) · [ManiSpatial-565K](#train) · [SimplerEnv-Spatial](#eval) · [场景图](#bridge) · [常见问题](#problems)
 
 <a id="inputs"></a>
 ## 选择起点
 
-在 Linux 工作站或 GPU 服务器上，进入包含 `run.sh` 的项目根目录。按目标选择一项即可。模型、模拟器和数据管线各自使用独立环境。
+在 Linux 上进入仓库根目录，运行对应命令。
 
 | 目标 | 首次准备 | 运行 |
 | --- | --- | --- |
-| [预测动作](#image) | [模型环境](model/README.zh-CN.md#setup)和 SpaVLA-6B，仓库已附示例图片 | `bash run.sh demo` |
-| [在 ManiSpatial-565K 上微调](#train) | SpaVLA-6B 和完整的 ManiSpatial-565K | `bash run.sh train` |
-| [仿真评测](#eval) | 推理权重和 [SimplerEnv-Spatial](model/README.zh-CN.md#sim-setup) | `bash run.sh eval-smoke` |
-| [生成场景图](#bridge) | Bridge v3.0 子集和[场景图服务](scene_graph_pipeline/README.zh-CN.md#services) | `bash run.sh graph` |
+| [单图推理](#image) | [模型环境](model/README.zh-CN.md#setup)和 SpaVLA-6B | `bash run.sh demo` |
+| [在 ManiSpatial-565K 上微调](#train) | SpaVLA-6B 和[全部三个子集](#downloads) | `bash run.sh train` |
+| [在 SimplerEnv-Spatial 上评测](#eval) | SpaVLA-6B 和[模拟器环境](model/README.zh-CN.md#sim-setup) | `bash run.sh eval` |
+| [生成场景图](#bridge) | Bridge v3.0 和[场景图服务](scene_graph_pipeline/README.zh-CN.md#services) | `bash run.sh graph` |
 
 <a id="paths"></a>
 ## 首次配置路径
@@ -67,11 +67,9 @@ bash run.sh train
 启动器默认使用 8 张 GPU，每 1,000 步保存一次权重。可通过 `NPROC_PER_NODE` 调整 GPU 数量。参见[微调配置与权重加载](model/README.zh-CN.md#training)。
 
 <a id="eval"></a>
-## 在仿真中评测策略
+## 在 SimplerEnv-Spatial 上评测
 
-评测自己的策略请直接使用 [SimplerEnv-Spatial 通用评测教程](https://github.com/blinleaf/SimplerEnv-Spatial)。
-
-评测 SpaVLA 时，完成 [SimplerEnv-Spatial 安装](model/README.zh-CN.md#sim-setup)后，先让每个任务运行两步，检查 20 个仿真场景和模型通信。
+[接入自己的策略](https://github.com/blinleaf/SimplerEnv-Spatial)，或为 SpaVLA [安装模拟器](model/README.zh-CN.md#sim-setup)。以下命令在 20 个任务上各运行两步。
 
 ```bash
 bash run.sh eval-smoke

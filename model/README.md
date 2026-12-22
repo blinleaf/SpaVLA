@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Tutorial](../TUTORIAL.md) · English · [简体中文](README.zh-CN.md)
 
-[Weights](#weights) · [Install](#setup) · [Inference](#inference) · [Train](#training) · [Evaluate](#evaluation)
+[Weights](#weights) · [Install](#setup) · [Inference](#inference) · [ManiSpatial-565K](#training) · [SimplerEnv-Spatial](#evaluation)
 
 The model uses frozen VGGT features at several depths, a Qwen3-VL backbone and a flow-matching action expert. The spatial mode resolves a target or destination from the first observation and conditions later action predictions on the same answer. Training on ManiSpatial skips both data-building modules.
 
@@ -135,7 +135,7 @@ SMOKE_TEST=1 OUTPUT_DIR="$WORK/smoke" bash "$FT/scripts/train_stage3_spavla.sh"
 <a id="evaluation"></a>
 ## 5. Evaluate SpaVLA on SimplerEnv-Spatial
 
-This example uses the SpaVLA checkpoints. To evaluate your own policy, follow the [SimplerEnv-Spatial guide](https://github.com/blinleaf/SimplerEnv-Spatial).
+For other policies, see [Connect your policy](https://github.com/blinleaf/SimplerEnv-Spatial).
 
 <a id="sim-setup"></a>
 ### Install the simulator once
@@ -145,7 +145,7 @@ Start at the repository root after [model setup](#setup). Use a machine with NVI
 ```bash
 source ./paths.local.sh
 git clone https://github.com/blinleaf/SimplerEnv-Spatial.git "$SIMPLER_ROOT"
-git -C "$SIMPLER_ROOT" checkout --detach 1272e7ba1d08984dd7855f44154aa86ea9ef484b
+git -C "$SIMPLER_ROOT" checkout --detach 83805e284d14736a3734107d9bf72412f1118ef6
 bash "$SIMPLER_ROOT/run.sh" setup
 ```
 

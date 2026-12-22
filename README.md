@@ -11,7 +11,7 @@
 
 English · [简体中文](README.zh-CN.md) · [Documentation](https://blinleaf.github.io/spavla/docs/#en-home) · [Quickstart](TUTORIAL.md) · [Downloads](TUTORIAL.md#downloads)
 
-SpaVLA uses 3D geometry to turn spatial instructions into robot actions. Both the vision-language model and the action expert use multi-level geometric features extracted from RGB images. In spatial mode the model answers “Which object?” or “Where should it go?” on the first frame. The policy then uses that answer and the latest image to plan each new action chunk.
+SpaVLA uses 3D spatial understanding to turn RGB images and language instructions into robot actions.
 
 ## Run SpaVLA
 
@@ -21,7 +21,7 @@ SpaVLA uses 3D geometry to turn spatial instructions into robot actions. Both th
 | --- | --- | --- |
 | [Predict on a frame](model/README.md#inference) | `bash run.sh demo` | Target object and four 7D actions |
 | [Fine-tune on ManiSpatial-565K](model/README.md#training) | `bash run.sh train` | Training logs and fine-tuned checkpoints |
-| [Evaluate SpaVLA](model/README.md#evaluation) | `bash run.sh eval` | Success rates across 20 tasks and 1,440 episodes |
+| [Evaluate on SimplerEnv-Spatial](model/README.md#evaluation) | `bash run.sh eval` | Success rates across 20 tasks and 1,440 episodes |
 | [Build a scene graph](scene_graph_pipeline/README.md#quick) | `bash run.sh graph` | A graph, instance masks and a validation report |
 
 To use an image of your own, pass [an image and a prompt](model/README.md#client). To add spatial supervision to your demonstrations, follow [annotation and export](annotation_pipeline/README.md).

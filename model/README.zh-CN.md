@@ -2,7 +2,7 @@
 
 [首页](../README.zh-CN.md) · [总教程](../TUTORIAL.zh-CN.md) · [English](README.md) · 简体中文
 
-[权重](#weights) · [安装](#setup) · [推理](#inference) · [训练](#training) · [评测](#evaluation)
+[权重](#weights) · [安装](#setup) · [推理](#inference) · [ManiSpatial-565K](#training) · [SimplerEnv-Spatial](#evaluation)
 
 模型将冻结的 VGGT 多层特征与 Qwen3-VL 主干融合，使用流匹配动作专家预测动作。空间模式下，模型根据第一帧观测确定目标或目的地，再用该回答引导后续动作。使用 ManiSpatial 训练时可跳过两个数据构建模块。
 
@@ -133,9 +133,9 @@ SMOKE_TEST=1 OUTPUT_DIR="$WORK/smoke" bash "$FT/scripts/train_stage3_spavla.sh"
 ```
 
 <a id="evaluation"></a>
-## 5. 用 SpaVLA 评测 SimplerEnv-Spatial
+## 5. 在 SimplerEnv-Spatial 上评测 SpaVLA
 
-本节使用 SpaVLA 权重。若要评测自己的策略，请直接使用 [SimplerEnv-Spatial 通用评测教程](https://github.com/blinleaf/SimplerEnv-Spatial)。
+其他策略请参考[接入指南](https://github.com/blinleaf/SimplerEnv-Spatial)。
 
 <a id="sim-setup"></a>
 ### 首次安装模拟器
@@ -145,7 +145,7 @@ SMOKE_TEST=1 OUTPUT_DIR="$WORK/smoke" bash "$FT/scripts/train_stage3_spavla.sh"
 ```bash
 source ./paths.local.sh
 git clone https://github.com/blinleaf/SimplerEnv-Spatial.git "$SIMPLER_ROOT"
-git -C "$SIMPLER_ROOT" checkout --detach 1272e7ba1d08984dd7855f44154aa86ea9ef484b
+git -C "$SIMPLER_ROOT" checkout --detach 83805e284d14736a3734107d9bf72412f1118ef6
 bash "$SIMPLER_ROOT/run.sh" setup
 ```
 
