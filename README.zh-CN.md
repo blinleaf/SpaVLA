@@ -22,7 +22,7 @@ SpaVLA 从 RGB 图像中理解三维空间，将语言指令转化为机器人�
 | [单图推理](model/README.zh-CN.md#inference) | `bash run.sh demo` | 目标物体和四步动作 |
 | [在 ManiSpatial-565K 上微调](model/README.zh-CN.md#training) | `bash run.sh train` | 训练日志和微调后的策略权重 |
 | [在 SimplerEnv-Spatial 上评测](model/README.zh-CN.md#evaluation) | `bash run.sh eval` | 20 个任务、1,440 次试验的成功率 |
-| [生成场景图](scene_graph_pipeline/README.zh-CN.md#quick) | `bash run.sh graph` | 场景图、实例掩码和校验报告 |
+| [从机器人操作视频构建 4D 场景图](scene_graph_pipeline/README.zh-CN.md#quick) | `bash run.sh graph` | 三维物体轨迹、实例掩码和校验报告 |
 
 只想用自己的图片试试，可以直接[传入图片和指令](model/README.zh-CN.md#client)。如果要给自己的演示添加空间问答，接着看[标注与导出](annotation_pipeline/README.zh-CN.md)。
 

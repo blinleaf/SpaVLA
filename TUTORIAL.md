@@ -2,7 +2,7 @@
 
 [Home](README.md) · English · [简体中文](TUTORIAL.zh-CN.md)
 
-[Paths](#paths) · [Downloads](#downloads) · [Inference](#image) · [ManiSpatial-565K](#train) · [SimplerEnv-Spatial](#eval) · [Scene graphs](#bridge) · [Troubleshooting](#problems)
+[Paths](#paths) · [Downloads](#downloads) · [Inference](#image) · [ManiSpatial-565K](#train) · [SimplerEnv-Spatial](#eval) · [4D scene graphs](#bridge) · [Troubleshooting](#problems)
 
 <a id="inputs"></a>
 ## Pick a starting point
@@ -14,7 +14,7 @@ Run these commands from the repository root on Linux.
 | [Predict on a frame](#image) | [Model setup](model/README.md#setup) and SpaVLA-6B | `bash run.sh demo` |
 | [Fine-tune on ManiSpatial-565K](#train) | SpaVLA-6B and [all three splits](#downloads) | `bash run.sh train` |
 | [Evaluate on SimplerEnv-Spatial](#eval) | SpaVLA-6B and [simulator setup](model/README.md#sim-setup) | `bash run.sh eval` |
-| [Build a scene graph](#bridge) | Bridge v3.0 and [graph services](scene_graph_pipeline/README.md#services) | `bash run.sh graph` |
+| [Build a 4D scene graph from a robotic video](#bridge) | Bridge v3.0 and [graph services](scene_graph_pipeline/README.md#services) | `bash run.sh graph` |
 
 <a id="paths"></a>
 ## Set your paths once
@@ -78,7 +78,7 @@ bash run.sh eval-smoke
 Once `20 tasks checked` appears, continue to [60 episodes or the full benchmark](model/README.md#sim-check).
 
 <a id="bridge"></a>
-## Build a scene graph from Bridge
+## Build a 4D scene graph from a robotic video
 
 The scene graph walkthrough uses Bridge source episode 1, a 45-frame recording of a block-stacking task. It is episode 0 in the exported subset. Download this split and inspect the annotations before building the graph.
 

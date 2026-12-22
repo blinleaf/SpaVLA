@@ -1,10 +1,10 @@
-# ManiSpatial · 场景图生成
+# ManiSpatial · 4D 场景图
 
 [首页](../README.zh-CN.md) · [总教程](../TUTORIAL.zh-CN.md) · [English](README.md) · 简体中文
 
 [检查输入](#inspect) · [权重和服务](#services) · [生成](#build) · [解读输出](#quality) · [其他机器人](#robots) · [测试](#tests)
 
-场景图记录演示中物体的运动、夹爪的交互对象和距离变化。可以用随附的物体清单处理 ManiSpatial-565K 的第一条 Bridge 演示，也可以提供自己的录制与物体清单。
+4D 场景图记录物体在三维空间中的运动，以及夹爪何时与哪些物体交互。可以用随附的物体清单处理 ManiSpatial-565K 的第一条 Bridge 演示，也可以提供自己的录制与物体清单。
 
 <a id="quick"></a>
 ## 一键生成 Bridge 轨迹 1 的场景图

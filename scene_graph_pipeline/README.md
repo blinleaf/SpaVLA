@@ -1,10 +1,10 @@
-# ManiSpatial · Scene graphs
+# ManiSpatial · 4D scene graphs
 
 [Home](../README.md) · [Tutorial](../TUTORIAL.md) · English · [简体中文](README.zh-CN.md)
 
 [Inspect](#inspect) · [Weights and services](#services) · [Build](#build) · [Read outputs](#quality) · [Other robots](#robots) · [Tests](#tests)
 
-A scene graph tracks objects, gripper interactions and changes in distance over a demonstration. Try the included object inventory on the first Bridge demonstration in ManiSpatial-565K, or supply your own recordings and object names.
+A 4D scene graph tracks how objects move in 3D and when the gripper interacts with them. Try the included object inventory on the first Bridge demonstration in ManiSpatial-565K, or supply your own recordings and object names.
 
 <a id="quick"></a>
 ## Build a graph for Bridge episode 1

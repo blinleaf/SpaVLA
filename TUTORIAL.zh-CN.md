@@ -2,7 +2,7 @@
 
 [首页](README.zh-CN.md) · [English](TUTORIAL.md) · 简体中文
 
-[本地路径](#paths) · [下载](#downloads) · [推理](#image) · [ManiSpatial-565K](#train) · [SimplerEnv-Spatial](#eval) · [场景图](#bridge) · [常见问题](#problems)
+[本地路径](#paths) · [下载](#downloads) · [推理](#image) · [ManiSpatial-565K](#train) · [SimplerEnv-Spatial](#eval) · [4D 场景图](#bridge) · [常见问题](#problems)
 
 <a id="inputs"></a>
 ## 选择起点
@@ -14,7 +14,7 @@
 | [单图推理](#image) | [模型环境](model/README.zh-CN.md#setup)和 SpaVLA-6B | `bash run.sh demo` |
 | [在 ManiSpatial-565K 上微调](#train) | SpaVLA-6B 和[全部三个子集](#downloads) | `bash run.sh train` |
 | [在 SimplerEnv-Spatial 上评测](#eval) | SpaVLA-6B 和[模拟器环境](model/README.zh-CN.md#sim-setup) | `bash run.sh eval` |
-| [生成场景图](#bridge) | Bridge v3.0 和[场景图服务](scene_graph_pipeline/README.zh-CN.md#services) | `bash run.sh graph` |
+| [从机器人操作视频构建 4D 场景图](#bridge) | Bridge v3.0 和[场景图服务](scene_graph_pipeline/README.zh-CN.md#services) | `bash run.sh graph` |
 
 <a id="paths"></a>
 ## 首次配置路径
@@ -78,7 +78,7 @@ bash run.sh eval-smoke
 看到 `20 tasks checked` 后，继续[运行 60 条轨迹或完整评测](model/README.zh-CN.md#sim-check)。
 
 <a id="bridge"></a>
-## 用 Bridge 生成场景图
+## 从机器人操作视频构建 4D 场景图
 
 建图教程使用 Bridge 原始轨迹 1，共 45 帧，任务为堆叠积木。它在导出的子集中编号为 0。先下载该子集并查看对应标注。
 
