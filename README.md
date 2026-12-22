@@ -20,7 +20,7 @@ SpaVLA uses 3D geometry to turn spatial instructions into robot actions. Both th
 | Task | Command | What to look for |
 | --- | --- | --- |
 | [Predict on a Fractal frame](model/README.md#inference) | `bash run.sh demo` | The first-frame answer and four 7D actions |
-| [Fine-tune on Fractal](model/README.md#training) | `bash run.sh train-smoke` | Loss and gradient norm for one training step |
+| [Fine-tune on ManiSpatial-565K](model/README.md#training) | `bash run.sh train` | Training logs and fine-tuned checkpoints |
 | [Evaluate SpaVLA](model/README.md#evaluation) | `bash run.sh eval` | Success rates across 20 tasks and 1,440 episodes |
 | [Build a scene graph](scene_graph_pipeline/README.md#quick) | `bash run.sh graph` | A graph, instance masks and a validation report |
 

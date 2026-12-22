@@ -92,22 +92,18 @@ bash run.sh serve
 Use this only for a separate client. The [example client](https://github.com/blinleaf/SpaVLA/blob/main/model/examples/predict_image.py) sends `ping`, `reset` and `predict`. Reset at the beginning of each new episode even if the instruction is unchanged. Later calls reuse the first answer with fresh images. The server uses pickle and shares the episode state, so connect a single trusted client over localhost. Stop it with Ctrl+C before running a demo or benchmark.
 
 <a id="training"></a>
-## 4. Fine-tune the policy
+## 4. Fine-tune on ManiSpatial-565K
 
-Fine-tune the [20,000-step policy](#weights) on [ManiSpatial-565K](https://huggingface.co/datasets/binwang02/ManiSpatial-565K). Start with the [Fractal split](../TUTORIAL.md#train) and point `MANI` to the parent directory of the datasets.
+Start from the [20,000-step SpaVLA-6B checkpoint](#weights) and fine-tune jointly on Bridge, Fractal and DROID. [Download ManiSpatial-565K](../TUTORIAL.md#train) and set `MANI` to the `v3.0/` directory containing all three splits.
 
 ```bash
-bash run.sh train-smoke
+bash run.sh train
 ```
 
-The launcher aligns questions with 16-step action windows, runs one optimizer step on a single GPU and checks the loss and gradient norm. Look for `Step 1 complete` and open `trained/trainer_state.json` in the run directory to inspect the log. Use `train` to save weights.
-
-### Train on all three datasets
-
-Download Bridge, Fractal and DROID in the same LeRobot version. The following example uses eight GPUs and saves a checkpoint every 1,000 steps. Set `NPROC_PER_NODE` for the available GPUs.
+The launcher aligns spatial questions and answers with 16-step action windows. It uses 8 GPUs by default and saves a checkpoint every 1,000 steps. Set `NPROC_PER_NODE` for your GPU count and use `--max_steps` and `--save_steps` to control the run length and checkpoint interval.
 
 ```bash
-NPROC_PER_NODE=8 bash run.sh train --max_steps 20000 --save_steps 1000 --report_to none
+NPROC_PER_NODE=8 bash run.sh train --max_steps 20000 --save_steps 1000
 ```
 
 To try your trained policy, set `SPAVLA_CHECKPOINT` in `paths.local.sh` to the absolute path of `trained/` inside the run directory, then run `bash run.sh demo`.
@@ -128,7 +124,7 @@ cp transformer_sync/*.py outputs/python/transformers/models/qwen3_vl/
 export PYTHONPATH="$PWD/outputs/python:$FT:$PWD/Qwen3-VL/qwen-vl-utils/src:${PYTHONPATH:-}"
 ```
 
-For the downloaded split, choose the robots you want and create a new training directory. The script uses the [training template](https://github.com/blinleaf/SpaVLA/blob/main/model/Qwen3-VL/qwen-vl-finetune/configs/manispatial/template.yaml) and links videos and Parquet files in place. Keep the source files available. If you already have `DATA_CONFIG` from your own export, skip to the [optimizer check](#optimizer).
+Choose the robots to include and create a new training directory. The script uses the [training template](https://github.com/blinleaf/SpaVLA/blob/main/model/Qwen3-VL/qwen-vl-finetune/configs/manispatial/template.yaml) and links videos and Parquet files in place. Keep the source files available. If you already have `DATA_CONFIG` from your own export, skip to the [optimizer check](#optimizer).
 
 ```bash
 ROBOTS=(bridge fractal droid)

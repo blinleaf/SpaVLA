@@ -20,7 +20,7 @@ SpaVLA 把三维空间理解用于机器人控制。它从 RGB 图像中提取�
 | 任务 | 启动命令 | 看什么结果 |
 | --- | --- | --- |
 | [Fractal 单图推理](model/README.zh-CN.md#inference) | `bash run.sh demo` | 首帧回答和四步动作 |
-| [Fractal 微调](model/README.zh-CN.md#training) | `bash run.sh train-smoke` | 单步训练的损失与梯度范数 |
+| [在 ManiSpatial-565K 上微调](model/README.zh-CN.md#training) | `bash run.sh train` | 训练日志和微调后的策略权重 |
 | [评测 SpaVLA](model/README.zh-CN.md#evaluation) | `bash run.sh eval` | 20 个任务、1,440 次试验的成功率 |
 | [生成场景图](scene_graph_pipeline/README.zh-CN.md#quick) | `bash run.sh graph` | 场景图、实例掩码和校验报告 |
 

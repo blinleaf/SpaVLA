@@ -12,7 +12,7 @@ Run the commands from the directory containing `run.sh` on a Linux workstation o
 | Goal | Prepare once | Run |
 | --- | --- | --- |
 | [Try a prediction](#image) | [Model environment](model/README.md#setup) and SpaVLA-6B. The Fractal image is included. | `bash run.sh demo` |
-| [Fine-tune the policy](#train) | SpaVLA-6B and the Fractal split of ManiSpatial-565K | `bash run.sh train-smoke` |
+| [Fine-tune on ManiSpatial-565K](#train) | SpaVLA-6B and all three ManiSpatial-565K splits | `bash run.sh train` |
 | [Test in simulation](#eval) | Inference weights and [SimplerEnv-Spatial](model/README.md#sim-setup) | `bash run.sh eval-smoke` |
 | [Process a recording](#bridge) | Bridge v3.0 split and [graph services](scene_graph_pipeline/README.md#services) | `bash run.sh graph` |
 
@@ -33,7 +33,7 @@ By default, `ASSETS` points to `$HOME/spavla-assets`. The names below are local 
 | Download | Local path | What it provides |
 | --- | --- | --- |
 | [SpaVLA-6B](https://huggingface.co/binwang02/SpaVLA-6B) | `SPAVLA_MODEL_PATH` → `$ASSETS/SpaVLA-6B` | The 20,000-step policy, tokenizer and configs for inference, evaluation and fine-tuning |
-| [ManiSpatial-565K](https://huggingface.co/datasets/binwang02/ManiSpatial-565K) | `MANI` → `$ASSETS/ManiSpatial-565K/v3.0` | Fractal for the training check, all three splits for joint training, Bridge for the scene graph walkthrough |
+| [ManiSpatial-565K](https://huggingface.co/datasets/binwang02/ManiSpatial-565K) | `MANI` → `$ASSETS/ManiSpatial-565K/v3.0` | All three splits for fine-tuning, Bridge for the scene graph walkthrough |
 | [Scene graph weights](scene_graph_pipeline/README.md#services) | `WEIGHTS` | Only for building graphs from raw recordings |
 
 Activate the [model environment](model/README.md#setup) and download SpaVLA-6B into one directory. The checkpoint includes the VLM, VGGT, DINOv2 and the action expert.
@@ -55,29 +55,18 @@ bash run.sh demo
 The prompt is *Pick the object from the white bowl.* Open `prediction.json` to see which object the policy identified and the four actions it predicted. You can also [use your own image](model/README.md#client).
 
 <a id="train"></a>
-## Train on ManiSpatial-565K
+## Fine-tune on ManiSpatial-565K
 
-Set `MANI` to the parent directory of the datasets. Download the Fractal split for the one-step training check.
+After [downloading SpaVLA-6B](#downloads), set `MANI` to the `ManiSpatial-565K/v3.0` directory. Run the following commands from the repository root to download Bridge, Fractal and DROID and fine-tune on all three.
 
 ```bash
 source ./paths.local.sh
 hf download binwang02/ManiSpatial-565K --repo-type dataset \
-  --include 'v3.0/ManiSpatial-565K-fractal/*' --local-dir "$(dirname "$MANI")"
+  --include 'v3.0/*' --local-dir "$(dirname "$MANI")"
+bash run.sh train
 ```
 
-```text
-$MANI/ManiSpatial-565K-fractal/
-├── meta/{info.json,tasks.parquet,episodes/}
-├── data/
-├── videos/
-└── annotations/{episodes.jsonl,spatial_qa.jsonl}
-```
-
-```bash
-bash run.sh train-smoke
-```
-
-Look for `Step 1 complete` and inspect `trained/trainer_state.json`. Continue to [joint training and checkpoints](model/README.md#training) when ready.
+The launcher uses 8 GPUs by default and saves a checkpoint every 1,000 steps. Set `NPROC_PER_NODE` to match your GPU count. See [training settings and checkpoint loading](model/README.md#training).
 
 <a id="eval"></a>
 ## Test the policy in simulation

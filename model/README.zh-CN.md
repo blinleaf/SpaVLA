@@ -92,22 +92,18 @@ bash run.sh serve
 仅在自行接入客户端时需要此命令。[示例客户端](https://github.com/blinleaf/SpaVLA/blob/main/model/examples/predict_image.py) 依次发送 `ping`、`reset` 和 `predict`。每条新轨迹开始时都要重置，即使指令相同。后续请求会结合首帧回答和新图像重新规划。服务使用 pickle 并共享轨迹状态，请只连接一个可信的本机客户端。运行一键推理或评测前，先用 Ctrl+C 停止独立服务。
 
 <a id="training"></a>
-## 4. 微调动作策略
+## 4. 在 ManiSpatial-565K 上微调
 
-以[第 20,000 步的策略](#weights)为起点，在 [ManiSpatial-565K](https://huggingface.co/datasets/binwang02/ManiSpatial-565K) 上微调。先下载 [Fractal 子集](../TUTORIAL.zh-CN.md#train)，并将 `MANI` 指向各数据集目录的上一级。
+以[第 20,000 步的 SpaVLA-6B 权重](#weights)为起点，联合使用 Bridge、Fractal 和 DROID 微调策略。[下载 ManiSpatial-565K](../TUTORIAL.zh-CN.md#train) 后，将 `MANI` 指向包含三个子集的 `v3.0/` 目录。
 
 ```bash
-bash run.sh train-smoke
+bash run.sh train
 ```
 
-启动器把问答与 16 步动作窗口对齐，在单卡上运行一个训练步，并检查损失和梯度范数。看到 `Step 1 complete` 后，在运行目录的 `trained/trainer_state.json` 中查看训练记录。需要保存权重时使用 `train`。
-
-### 使用三个数据集训练
-
-下载同一 LeRobot 版本的 Bridge、Fractal 和 DROID。下面的例子使用八张 GPU，每 1,000 步保存一次权重。可按设备数量调整 `NPROC_PER_NODE`。
+启动器将空间问答与 16 步动作窗口对齐，默认使用 8 张 GPU，每 1,000 步保存一次权重。可通过 `NPROC_PER_NODE` 设置 GPU 数量，通过 `--max_steps` 和 `--save_steps` 调整训练步数和保存间隔。
 
 ```bash
-NPROC_PER_NODE=8 bash run.sh train --max_steps 20000 --save_steps 1000 --report_to none
+NPROC_PER_NODE=8 bash run.sh train --max_steps 20000 --save_steps 1000
 ```
 
 要试用训练得到的策略，将 `paths.local.sh` 中的 `SPAVLA_CHECKPOINT` 设为本次运行目录下 `trained/` 的绝对路径，再执行 `bash run.sh demo`。

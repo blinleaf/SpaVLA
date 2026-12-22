@@ -12,7 +12,7 @@
 | 目标 | 首次准备 | 运行 |
 | --- | --- | --- |
 | [预测动作](#image) | [模型环境](model/README.zh-CN.md#setup)和 SpaVLA-6B，仓库已附 Fractal 图片 | `bash run.sh demo` |
-| [微调策略](#train) | SpaVLA-6B 和 ManiSpatial-565K 的 Fractal 子集 | `bash run.sh train-smoke` |
+| [在 ManiSpatial-565K 上微调](#train) | SpaVLA-6B 和完整的 ManiSpatial-565K | `bash run.sh train` |
 | [仿真评测](#eval) | 推理权重和 [SimplerEnv-Spatial](model/README.zh-CN.md#sim-setup) | `bash run.sh eval-smoke` |
 | [生成场景图](#bridge) | Bridge v3.0 子集和[场景图服务](scene_graph_pipeline/README.zh-CN.md#services) | `bash run.sh graph` |
 
@@ -33,7 +33,7 @@ cp -n paths.example.sh paths.local.sh
 | 下载 | 本地路径 | 用途 |
 | --- | --- | --- |
 | [SpaVLA-6B](https://huggingface.co/binwang02/SpaVLA-6B) | `SPAVLA_MODEL_PATH` → `$ASSETS/SpaVLA-6B` | 第 20,000 步的完整策略权重、分词器和配置，供推理、评测和微调使用 |
-| [ManiSpatial-565K](https://huggingface.co/datasets/binwang02/ManiSpatial-565K) | `MANI` → `$ASSETS/ManiSpatial-565K/v3.0` | 单步训练使用 Fractal，联合训练使用三个子集，场景图教程使用 Bridge |
+| [ManiSpatial-565K](https://huggingface.co/datasets/binwang02/ManiSpatial-565K) | `MANI` → `$ASSETS/ManiSpatial-565K/v3.0` | 微调使用全部三个子集，场景图教程使用 Bridge |
 | [下载场景图权重](scene_graph_pipeline/README.zh-CN.md#services) | `WEIGHTS` | 仅从原始演示生成场景图时需要 |
 
 激活[模型环境](model/README.zh-CN.md#setup)，下载 SpaVLA-6B。主模型文件已包含视觉语言主干、VGGT、DINOv2 和动作专家的权重。
@@ -55,29 +55,18 @@ bash run.sh demo
 指令是 *Pick the object from the white bowl.* 打开 `prediction.json`，可以看到模型识别出的物体和预测的四步动作。也可以[换成自己的图片](model/README.zh-CN.md#client)。
 
 <a id="train"></a>
-## 用 ManiSpatial-565K 训练
+## 在 ManiSpatial-565K 上微调
 
-将 `MANI` 指向各数据集目录的上一级。先下载 Fractal 子集，运行单步训练检查。
+下载 [SpaVLA-6B](#downloads) 后，将 `MANI` 指向 `ManiSpatial-565K/v3.0`。在仓库根目录运行以下命令，下载 Bridge、Fractal 和 DROID 并联合微调。
 
 ```bash
 source ./paths.local.sh
 hf download binwang02/ManiSpatial-565K --repo-type dataset \
-  --include 'v3.0/ManiSpatial-565K-fractal/*' --local-dir "$(dirname "$MANI")"
+  --include 'v3.0/*' --local-dir "$(dirname "$MANI")"
+bash run.sh train
 ```
 
-```text
-$MANI/ManiSpatial-565K-fractal/
-├── meta/{info.json,tasks.parquet,episodes/}
-├── data/
-├── videos/
-└── annotations/{episodes.jsonl,spatial_qa.jsonl}
-```
-
-```bash
-bash run.sh train-smoke
-```
-
-看到 `Step 1 complete` 后，在 `trained/trainer_state.json` 查看训练记录。下一步可进行[联合训练并保存权重](model/README.zh-CN.md#training)。
+启动器默认使用 8 张 GPU，每 1,000 步保存一次权重。可通过 `NPROC_PER_NODE` 调整 GPU 数量。参见[微调配置与权重加载](model/README.zh-CN.md#training)。
 
 <a id="eval"></a>
 ## 在仿真中评测策略
