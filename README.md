@@ -19,7 +19,7 @@ SpaVLA uses 3D geometry to turn spatial instructions into robot actions. Both th
 
 | Task | Command | What to look for |
 | --- | --- | --- |
-| [Predict on a Fractal frame](model/README.md#inference) | `bash run.sh demo` | The first-frame answer and four 7D actions |
+| [Predict on a frame](model/README.md#inference) | `bash run.sh demo` | Target object and four 7D actions |
 | [Fine-tune on ManiSpatial-565K](model/README.md#training) | `bash run.sh train` | Training logs and fine-tuned checkpoints |
 | [Evaluate SpaVLA](model/README.md#evaluation) | `bash run.sh eval` | Success rates across 20 tasks and 1,440 episodes |
 | [Build a scene graph](scene_graph_pipeline/README.md#quick) | `bash run.sh graph` | A graph, instance masks and a validation report |
@@ -41,11 +41,11 @@ ManiSpatial-565K ─────────────────────
 
 ManiSpatial-565K links 565,305 questions to 54,000 robot demonstrations. A question references a trajectory, camera and frame indices. If you have the dataset, you can start in `model/`. If you are generating new data, follow [one Bridge recording from video to graph](TUTORIAL.md#bridge).
 
-| Source | Episodes | QA pairs | Training rate |
+| Robot | Episodes | QA pairs | Training rate |
 | --- | ---: | ---: | ---: |
-| Bridge | 21,025 | 211,689 | 5 Hz |
-| Fractal | 29,047 | 323,545 | 3 Hz |
-| DROID | 3,928 | 30,071 | 5 Hz |
+| WidowX | 21,025 | 211,689 | 5 Hz |
+| Google Robot | 29,047 | 323,545 | 3 Hz |
+| Franka | 3,928 | 30,071 | 5 Hz |
 
 The code is licensed under [Apache 2.0](LICENSE) and the ManiSpatial QA annotations under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [NOTICE](NOTICE) and the upstream terms for external models, patches and datasets.
 

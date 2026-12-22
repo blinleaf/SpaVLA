@@ -2,7 +2,7 @@
 Pipeline统一配置管理
 
 Features:
-- 数据集配置（DROID/Bridge/Fractal）
+- 多数据集配置
 - 服务端点配置（GroundingDINO, SAM2, DA3, CoTracker, CLIP, LLM）
 - Pipeline参数配置（标定、检测、追踪、度量）
 - 输出路径配置
@@ -103,7 +103,7 @@ class DatasetConfig:
 
     # 相机相关
     camera_names: List[str] = field(default_factory=lambda: ["exterior_image_1_left", "exterior_image_2_left", "wrist_image_left"])
-    has_calibration: bool = True  # DROID有标定，Bridge/Fractal没有
+    has_calibration: bool = True  # DROID 提供标定，其余两个子集未提供标定
 
     # EEF相关
     eef_key: str = "cartesian_position"  # 机器人状态中EEF位置的key
@@ -244,7 +244,7 @@ class CalibrationParams:
     # ``multi_point`` retains dual/cluster tracking with held-out calibration
     # validation. ``distal_mask`` is an explicit diagnostic alternative for a
     # whole-arm mask: it tracks the interior point furthest from the image edge
-    # through which the arm enters.  A Fractal canary found real scenes where
+    # through which the arm enters.  Tests on real scenes showed cases where
     # the cluster was accurate and the distal silhouette point was not, so the
     # diagnostic policy must never become the dataset default without an
     # episode-level quality selector.
@@ -256,7 +256,7 @@ class CalibrationParams:
     eef_seed_area_outlier_ratio: float = 3.0
 
     # 数据集特定的EEF prompts (tested 2026-01-23)
-    # Fractal (Google Robot): "robot arm" works best (score 0.5-0.7)
+    # Google Robot: "robot arm" works best (score 0.5-0.7)
     # Bridge (WidowX): "robot arm" best - y=[30,87], corr=-0.96 (NOT "gripper" which detects y=0 edge)
     eef_prompts_by_dataset: Dict[str, str] = field(default_factory=lambda: {
         "fractal": "robot arm",           # Google Robot - 白色机械臂

@@ -45,11 +45,9 @@ python -m pip check
 The launcher uses a private copy of Transformers 5.0.0 to load the SpaVLA geometry layers. It deletes the copy on exit and leaves your environment unchanged. In a new shell, activate `spavla` or set `SPAVLA_PYTHON` in `paths.local.sh` to the absolute path printed by `command -v python` in that environment.
 
 <a id="inference"></a>
-## 3. Predict actions from a Fractal frame
+## 3. Predict actions from an image
 
-The example uses the first frame of episode 0 in the Fractal split of ManiSpatial-565K (RT-1 source episode 2). The Google Robot sees an object in a white bowl.
-
-![Google Robot view of the white bowl](examples/fractal.png)
+![A red apple in a white bowl](examples/fractal.png)
 
 **Instruction**　Pick the object from the white bowl.
 
@@ -61,15 +59,7 @@ With the [model environment](#setup) and [checkpoint](#weights) ready, run this 
 bash run.sh demo
 ```
 
-The instruction never names the apple. SpaVLA identifies it from the image, then predicts actions conditioned on that answer. The launcher saves [the full response](https://github.com/blinleaf/SpaVLA/blob/main/model/examples/demo.json) in `prediction.json` and stops the server.
-
-```json
-{
-  "shape": [4, 7],
-  "answer_generated": true,
-  "answer": "Pick the red apple from the white bowl."
-}
-```
+The policy identifies the target from the image and uses it to plan the motion. The launcher saves [the full response](https://github.com/blinleaf/SpaVLA/blob/main/model/examples/demo.json) in `prediction.json` and stops the server.
 
 `actions` contains the first four steps of a 16-step prediction. Each row gives three translation components, three rotation-vector components and the gripper command. For closed-loop evaluation, see [SimplerEnv-Spatial](#evaluation).
 
@@ -94,7 +84,7 @@ Use this only for a separate client. The [example client](https://github.com/bli
 <a id="training"></a>
 ## 4. Fine-tune on ManiSpatial-565K
 
-Start from the [20,000-step SpaVLA-6B checkpoint](#weights) and fine-tune jointly on Bridge, Fractal and DROID. [Download ManiSpatial-565K](../TUTORIAL.md#train) and set `MANI` to the `v3.0/` directory containing all three splits.
+Start from the [20,000-step SpaVLA-6B checkpoint](#weights) and [download the training data](../TUTORIAL.md#train). Set `MANI` to the `v3.0/` directory containing all three splits.
 
 ```bash
 bash run.sh train
@@ -124,12 +114,11 @@ cp transformer_sync/*.py outputs/python/transformers/models/qwen3_vl/
 export PYTHONPATH="$PWD/outputs/python:$FT:$PWD/Qwen3-VL/qwen-vl-utils/src:${PYTHONPATH:-}"
 ```
 
-Choose the robots to include and create a new training directory. The script uses the [training template](https://github.com/blinleaf/SpaVLA/blob/main/model/Qwen3-VL/qwen-vl-finetune/configs/manispatial/template.yaml) and links videos and Parquet files in place. Keep the source files available. If you already have `DATA_CONFIG` from your own export, skip to the [optimizer check](#optimizer).
+The command below prepares all three splits in a new directory. The script uses the [training template](https://github.com/blinleaf/SpaVLA/blob/main/model/Qwen3-VL/qwen-vl-finetune/configs/manispatial/template.yaml) and links videos and Parquet files in place. Keep the source files available. If you already have `DATA_CONFIG` from your own export, skip to the [optimizer check](#optimizer).
 
 ```bash
-ROBOTS=(bridge fractal droid)
 python "$FT/scripts/prepare_manispatial.py" --source "$MANI" \
-  --robots "${ROBOTS[@]}" --output "$WORK/training"
+  --output "$WORK/training"
 export DATA_CONFIG="$WORK/training/train.yaml"
 head -n 10 "$DATA_CONFIG"
 ```

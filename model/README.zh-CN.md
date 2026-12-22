@@ -45,11 +45,9 @@ python -m pip check
 启动器会临时复制一份 Transformers 5.0.0，在副本中加载 SpaVLA 的几何特征模块，退出时删除副本。新终端里激活 `spavla` 即可。也可以把该环境中 `command -v python` 打印的绝对路径填到 `paths.local.sh` 的 `SPAVLA_PYTHON`，以后无需切换环境。
 
 <a id="inference"></a>
-## 3. 用 Fractal 首帧预测动作
+## 3. 从图像预测动作
 
-示例取自 ManiSpatial-565K 的 Fractal 子集，使用第 0 条轨迹的首帧，对应 RT-1 原始轨迹 2。Google Robot 面前的白碗里放着一个物体。
-
-![Google Robot 视角下的白碗](examples/fractal.png)
+![白碗里的红苹果](examples/fractal.png)
 
 **指令**　Pick the object from the white bowl.
 
@@ -61,15 +59,7 @@ python -m pip check
 bash run.sh demo
 ```
 
-指令没有说出物体名称。SpaVLA 从画面中识别出红苹果，再根据这个回答预测动作。启动器将[完整结果](https://github.com/blinleaf/SpaVLA/blob/main/model/examples/demo.json)写入 `prediction.json` 后自动关闭服务。
-
-```json
-{
-  "shape": [4, 7],
-  "answer_generated": true,
-  "answer": "Pick the red apple from the white bowl."
-}
-```
+策略从画面中识别目标，再据此预测动作。启动器将[完整结果](https://github.com/blinleaf/SpaVLA/blob/main/model/examples/demo.json)写入 `prediction.json` 后自动关闭服务。
 
 `actions` 包含 16 步预测中的前四步，每行依次是三个平移分量、三个旋转向量分量和一个夹爪指令。闭环评测见 [SimplerEnv-Spatial](#evaluation)。
 
@@ -94,7 +84,7 @@ bash run.sh serve
 <a id="training"></a>
 ## 4. 在 ManiSpatial-565K 上微调
 
-以[第 20,000 步的 SpaVLA-6B 权重](#weights)为起点，联合使用 Bridge、Fractal 和 DROID 微调策略。[下载 ManiSpatial-565K](../TUTORIAL.zh-CN.md#train) 后，将 `MANI` 指向包含三个子集的 `v3.0/` 目录。
+以[第 20,000 步的 SpaVLA-6B 权重](#weights)为起点。[下载训练数据](../TUTORIAL.zh-CN.md#train)后，将 `MANI` 指向包含三个子集的 `v3.0/` 目录。
 
 ```bash
 bash run.sh train
@@ -124,12 +114,11 @@ cp transformer_sync/*.py outputs/python/transformers/models/qwen3_vl/
 export PYTHONPATH="$PWD/outputs/python:$FT:$PWD/Qwen3-VL/qwen-vl-utils/src:${PYTHONPATH:-}"
 ```
 
-使用下载的数据时，选择需要的机器人并新建训练目录。脚本根据[训练模板](https://github.com/blinleaf/SpaVLA/blob/main/model/Qwen3-VL/qwen-vl-finetune/configs/manispatial/template.yaml)生成配置，以符号链接引用视频和 Parquet 文件，训练期间请保留原始数据。自建导出已经生成 `DATA_CONFIG` 时，直接进入[优化器检查](#optimizer)。
+下方命令将三个子集整理到新的训练目录。脚本根据[训练模板](https://github.com/blinleaf/SpaVLA/blob/main/model/Qwen3-VL/qwen-vl-finetune/configs/manispatial/template.yaml)生成配置，以符号链接引用视频和 Parquet 文件，训练期间请保留原始数据。自建导出已经生成 `DATA_CONFIG` 时，直接进入[优化器检查](#optimizer)。
 
 ```bash
-ROBOTS=(bridge fractal droid)
 python "$FT/scripts/prepare_manispatial.py" --source "$MANI" \
-  --robots "${ROBOTS[@]}" --output "$WORK/training"
+  --output "$WORK/training"
 export DATA_CONFIG="$WORK/training/train.yaml"
 head -n 10 "$DATA_CONFIG"
 ```

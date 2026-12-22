@@ -19,7 +19,7 @@ SpaVLA 把三维空间理解用于机器人控制。它从 RGB 图像中提取�
 
 | 任务 | 启动命令 | 看什么结果 |
 | --- | --- | --- |
-| [Fractal 单图推理](model/README.zh-CN.md#inference) | `bash run.sh demo` | 首帧回答和四步动作 |
+| [单图推理](model/README.zh-CN.md#inference) | `bash run.sh demo` | 目标物体和四步动作 |
 | [在 ManiSpatial-565K 上微调](model/README.zh-CN.md#training) | `bash run.sh train` | 训练日志和微调后的策略权重 |
 | [评测 SpaVLA](model/README.zh-CN.md#evaluation) | `bash run.sh eval` | 20 个任务、1,440 次试验的成功率 |
 | [生成场景图](scene_graph_pipeline/README.zh-CN.md#quick) | `bash run.sh graph` | 场景图、实例掩码和校验报告 |
@@ -41,11 +41,11 @@ ManiSpatial-565K ─────────────────────
 
 ManiSpatial-565K 将 565,305 条问答关联到 54,000 条机器人演示。每条问题都能定位到对应的轨迹、相机和帧。已有数据集时，可以直接从 `model/` 开始。自建数据时，可以[查看一条 Bridge 演示如何生成场景图](TUTORIAL.zh-CN.md#bridge)。
 
-| 数据源 | 轨迹数 | 问答数 | 训练数据帧率 |
+| 机器人 | 轨迹数 | 问答数 | 训练数据帧率 |
 | --- | ---: | ---: | ---: |
-| Bridge | 21,025 | 211,689 | 5 Hz |
-| Fractal | 29,047 | 323,545 | 3 Hz |
-| DROID | 3,928 | 30,071 | 5 Hz |
+| WidowX | 21,025 | 211,689 | 5 Hz |
+| Google Robot | 29,047 | 323,545 | 3 Hz |
+| Franka | 3,928 | 30,071 | 5 Hz |
 
 项目代码采用 [Apache 2.0](LICENSE) 许可，ManiSpatial 的问答标注采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 许可。第三方模型、补丁与数据集请同时参阅 [NOTICE](NOTICE) 及对应的上游许可。
 

@@ -132,9 +132,9 @@ python check_graphs.py --graphs "$WORK/raw/bridge" --root "$BRIDGE_ROOT" \
 出现 `target_recovery_failed` 时，核对操作对象名称、遮挡情况和跟踪连续性。保留被拒绝的记录以便诊断。若服务崩溃，检查 `$WORK/services/{da3,grounding,cotracker,sam2,sam3}.log`。在[标注教程](../annotation_pipeline/README.zh-CN.md#plan)中使用已通过的原始编号。
 
 <a id="robots"></a>
-## 5. Fractal、DROID 和批处理
+## 5. 相机设置与批处理
 
-**Fractal** 使用 3 Hz 的 `observation.images.image`，Bridge 使用 5 Hz 的 `observation.images.image_0`。处理 Fractal 时，在检查、清单和构建命令中将数据集改成 `fractal`，换用对应的源目录、清单、编号和输出目录。校验时也要使用同一源目录。
+**Google Robot** 使用 3 Hz 的 `observation.images.image`，Bridge 使用 5 Hz 的 `observation.images.image_0`。在检查、清单和构建命令中将数据集改成 `fractal`，换用对应的源目录、清单、编号和输出目录。校验时也要使用同一源目录。
 
 **DROID** 需要标定过的多视角深度和手眼标定依据。5 Hz 子集依次取 15 Hz 源视频的第 0、3、6 等帧。请保留轨迹编号映射。使用以下命令查看各类清单与输入格式。
 
@@ -145,7 +145,7 @@ for tool in build_droid_5hz_subset build_droid_robointer_index \
 done
 ```
 
-按 [pipeline_config.py](annotator/configs/pipeline_config.py) 设置 `SPAVLA_DROID_CANDIDATE_MANIFEST`、`SPAVLA_DROID_ROBOINTER_INDEX`、`SPAVLA_ROBOINTER_LMDB`、`SPAVLA_ROBOINTER_SEGMENTATION_MAPPING`、`SPAVLA_ROBOINTER_SEGMENTATION_ROOT`。启动 `serve.py` 时添加 `--droid` 跳过 DA3，再用 `scene_graph.py build droid` 指向 5 Hz 根目录和相应清单。通用检查脚本面向 Bridge 和 Fractal。DROID 请使用原生运行器的评估结果，并保留原始三路视频及已验证的相机绑定供问答使用。
+按 [pipeline_config.py](annotator/configs/pipeline_config.py) 设置 `SPAVLA_DROID_CANDIDATE_MANIFEST`、`SPAVLA_DROID_ROBOINTER_INDEX`、`SPAVLA_ROBOINTER_LMDB`、`SPAVLA_ROBOINTER_SEGMENTATION_MAPPING`、`SPAVLA_ROBOINTER_SEGMENTATION_ROOT`。启动 `serve.py` 时添加 `--droid` 跳过 DA3，再用 `scene_graph.py build droid` 指向 5 Hz 根目录和相应清单。通用检查脚本面向 Bridge 和 Google Robot。DROID 请使用原生运行器的评估结果，并保留原始三路视频及已验证的相机绑定供问答使用。
 
 大批量运行时设置 `SPAVLA_BRIDGE_DATASET` 或 `SPAVLA_FRACTAL_DATASET` 以及 `SPAVLA_OBJECT_LIST_PATH`。运行 `python -m annotator.scripts.run_scene_graph_v3_bridge_eval --help` 查看分段和调度参数。每个分段使用独立输出目录。
 

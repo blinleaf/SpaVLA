@@ -6,10 +6,10 @@ cd "$root"
 die() { printf 'SpaVLA: %s\n' "$*" >&2; exit 1; }
 usage() {
   cat <<'HELP'
-bash run.sh demo [--image FILE --instruction TEXT]   Predict from Fractal or a supplied image
+bash run.sh demo [--image FILE --instruction TEXT]   Predict on a frame
 bash run.sh serve                                    Keep a local spatial server running
-bash run.sh train-smoke                              One optimizer step on Fractal
-bash run.sh train [TRAINER_ARGS...]                   Train on Bridge, Fractal and DROID
+bash run.sh train-smoke                              Check one optimizer step on a single split
+bash run.sh train [TRAINER_ARGS...]                   Fine-tune on ManiSpatial-565K
 bash run.sh graph                                    Build and check a Bridge scene graph
 bash run.sh eval-smoke                               Check 20 tasks, two steps each
 bash run.sh eval-60                                  One episode per task and seed

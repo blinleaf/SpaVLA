@@ -11,7 +11,7 @@
 
 | 目标 | 首次准备 | 运行 |
 | --- | --- | --- |
-| [预测动作](#image) | [模型环境](model/README.zh-CN.md#setup)和 SpaVLA-6B，仓库已附 Fractal 图片 | `bash run.sh demo` |
+| [预测动作](#image) | [模型环境](model/README.zh-CN.md#setup)和 SpaVLA-6B，仓库已附示例图片 | `bash run.sh demo` |
 | [在 ManiSpatial-565K 上微调](#train) | SpaVLA-6B 和完整的 ManiSpatial-565K | `bash run.sh train` |
 | [仿真评测](#eval) | 推理权重和 [SimplerEnv-Spatial](model/README.zh-CN.md#sim-setup) | `bash run.sh eval-smoke` |
 | [生成场景图](#bridge) | Bridge v3.0 子集和[场景图服务](scene_graph_pipeline/README.zh-CN.md#services) | `bash run.sh graph` |
@@ -44,20 +44,18 @@ hf download binwang02/SpaVLA-6B --local-dir "$SPAVLA_MODEL_PATH"
 ```
 
 <a id="image"></a>
-## 用 Fractal 首帧预测动作
-
-[Fractal 示例](model/README.zh-CN.md#inference)使用 Google Robot 演示的首帧。图片已随代码提供，在仓库根目录运行下方命令即可。
+## 运行示例
 
 ```bash
 bash run.sh demo
 ```
 
-指令是 *Pick the object from the white bowl.* 打开 `prediction.json`，可以看到模型识别出的物体和预测的四步动作。也可以[换成自己的图片](model/README.zh-CN.md#client)。
+打开 `prediction.json`，查看[识别结果和四步动作](model/README.zh-CN.md#inference)。也可以[换成自己的图片](model/README.zh-CN.md#client)。
 
 <a id="train"></a>
 ## 在 ManiSpatial-565K 上微调
 
-下载 [SpaVLA-6B](#downloads) 后，将 `MANI` 指向 `ManiSpatial-565K/v3.0`。在仓库根目录运行以下命令，下载 Bridge、Fractal 和 DROID 并联合微调。
+下载 [SpaVLA-6B](#downloads) 后，将 `MANI` 指向 `ManiSpatial-565K/v3.0`。在仓库根目录运行以下命令，下载全部三个子集并开始微调。
 
 ```bash
 source ./paths.local.sh

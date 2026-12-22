@@ -65,14 +65,14 @@ Both paths produce a ZIP with `delivery/annotations/bridge/episode_000001_spatia
 <a id="pool"></a>
 ## 3. Build a normalized annotation pool
 
-Use a fresh output path. For Bridge or Fractal supply one or more ZIPs after `--archive`. Choose the distance mode from how the input geometry was produced. The importer matches tasks, source paths, cameras, frame indices and episode lengths.
+Use a fresh output path. For Bridge or Google Robot supply one or more ZIPs after `--archive`. Choose the distance mode from how the input geometry was produced. The importer matches tasks, source paths, cameras, frame indices and episode lengths.
 
 | Input geometry | Mode | Result |
 | --- | --- | --- |
-| Raw DA3 distances for Bridge or Fractal | `raw-da3` | Update distance questions, options and answers from the original measurements. Preserve a copy of the input pool. |
+| Raw DA3 distances for Bridge or Google Robot | `raw-da3` | Update distance questions, options and answers from the original measurements. Preserve a copy of the input pool. |
 | Already calibrated metric distances | `calibrated` | Preserves submitted values. |
 
-For Bridge and Fractal, `raw-da3` applies the camera focal-length correction once to distances marked `metric.verified = false`. It preserves verified measurements and robot actions. Check the intrinsics when switching cameras.
+For Bridge and Google Robot, `raw-da3` applies the camera focal-length correction once to distances marked `metric.verified = false`. It preserves verified measurements and robot actions. Check the intrinsics when switching cameras.
 
 ```bash
 python pipeline.py pool bridge --root "$BRIDGE_ROOT" --archive "$WORK/bridge.zip" \
@@ -80,13 +80,13 @@ python pipeline.py pool bridge --root "$BRIDGE_ROOT" --archive "$WORK/bridge.zip
 ```
 
 <a id="robots"></a>
-## 4. Optional Fractal and DROID inputs
+## 4. Additional inputs
 
 For Bridge only, continue to [export](#export). Use [three_datasets.yaml](configs/three_datasets.yaml) for multi-dataset planning and [three_sources.json](configs/three_sources.json) for export. Make local copies and remove unused entries. Set all paths in the active environment.
 
 | Input | Variables and assumptions |
 | --- | --- |
-| Fractal | `FRACTAL_ROOT`, `$WORK/graphs/fractal` and camera `observation.images.image` |
+| Google Robot | `FRACTAL_ROOT`, `$WORK/graphs/fractal` and camera `observation.images.image` |
 | DROID planning | `DROID_15HZ` with all three original streams, `DROID_GRAPHS`, `DROID_MAP` and `DROID_SIDES` with verified left/right bindings |
 | DROID normalization | `DROID_5HZ` contains `meta/source_episode_map.jsonl`. Check the 3-to-1 frame mapping and review quarantined source IDs. |
 
@@ -97,7 +97,7 @@ python pipeline.py pool droid --root "$DROID_5HZ" --archive "$WORK/droid.zip" \
   --output "$WORK/pools/droid"
 ```
 
-**Optional Fractal questions.** The standard [three-source configuration](configs/three_sources.json) uses the three spatial QA pools. The 565,305-question collection also includes 5,687 action-decision questions for Fractal. If you already have the corresponding annotation archive, use the command below and select [three_sources_with_actions.json](configs/three_sources_with_actions.json) for export and validation.
+**Action-decision questions.** The standard [three-source configuration](configs/three_sources.json) uses the three spatial QA pools. The 565,305-question collection also includes 5,687 action-decision questions. If you already have the corresponding annotation archive, use the command below and select [three_sources_with_actions.json](configs/three_sources_with_actions.json) for export and validation.
 
 ```bash
 python pipeline.py pool fractal_sol --root "$FRACTAL_ROOT" --archive "$WORK/fractal-sol.zip" \
@@ -121,7 +121,7 @@ python pipeline.py export --sources configs/sources.json \
 cat "$WORK/release/VALIDATED"
 ```
 
-This example exports up to three episodes per robot. To export all episodes, remove `--limit 3` and choose a new directory. For the complete collection including the Fractal action-decision questions, use `--sources configs/three_sources_with_actions.json --expected-qa 565305`.
+This example exports up to three episodes per robot. To export all episodes, remove `--limit 3` and choose a new directory. For the complete collection including action-decision questions, use `--sources configs/three_sources_with_actions.json --expected-qa 565305`.
 
 The exporter builds v2.1, converts it to v3.0 and checks both versions with their respective loaders. It compares the two exports before writing `VALIDATED`. The `build/` directory holds local source paths and validation reports. Use `v3.0/` or `v2.1/` for [training](../model/README.md#training).
 

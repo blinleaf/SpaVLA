@@ -11,7 +11,7 @@ Run the commands from the directory containing `run.sh` on a Linux workstation o
 
 | Goal | Prepare once | Run |
 | --- | --- | --- |
-| [Try a prediction](#image) | [Model environment](model/README.md#setup) and SpaVLA-6B. The Fractal image is included. | `bash run.sh demo` |
+| [Try a prediction](#image) | [Model environment](model/README.md#setup) and SpaVLA-6B. The sample image is included. | `bash run.sh demo` |
 | [Fine-tune on ManiSpatial-565K](#train) | SpaVLA-6B and all three ManiSpatial-565K splits | `bash run.sh train` |
 | [Test in simulation](#eval) | Inference weights and [SimplerEnv-Spatial](model/README.md#sim-setup) | `bash run.sh eval-smoke` |
 | [Process a recording](#bridge) | Bridge v3.0 split and [graph services](scene_graph_pipeline/README.md#services) | `bash run.sh graph` |
@@ -44,20 +44,18 @@ hf download binwang02/SpaVLA-6B --local-dir "$SPAVLA_MODEL_PATH"
 ```
 
 <a id="image"></a>
-## Predict from a Fractal image
-
-The [Fractal example](model/README.md#inference) uses the first frame of a Google Robot demonstration. The image is included in the repository. Run the command below from the repository root.
+## Run the example
 
 ```bash
 bash run.sh demo
 ```
 
-The prompt is *Pick the object from the white bowl.* Open `prediction.json` to see which object the policy identified and the four actions it predicted. You can also [use your own image](model/README.md#client).
+Open `prediction.json` to see [the identified object and four predicted actions](model/README.md#inference). You can also [use your own image](model/README.md#client).
 
 <a id="train"></a>
 ## Fine-tune on ManiSpatial-565K
 
-After [downloading SpaVLA-6B](#downloads), set `MANI` to the `ManiSpatial-565K/v3.0` directory. Run the following commands from the repository root to download Bridge, Fractal and DROID and fine-tune on all three.
+After [downloading SpaVLA-6B](#downloads), set `MANI` to the `ManiSpatial-565K/v3.0` directory. Run the following commands from the repository root to download all three splits and start fine-tuning.
 
 ```bash
 source ./paths.local.sh

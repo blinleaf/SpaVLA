@@ -132,9 +132,9 @@ The default uses SAM 3.1 for every object frame. The gripper tracker may use Gro
 If `target_recovery_failed` appears, inspect the manipulated object name, occlusion and track continuity. Keep the rejected record for diagnosis. For a crash, check `$WORK/services/{da3,grounding,cotracker,sam2,sam3}.log`. Use accepted episode IDs in the [annotation tutorial](../annotation_pipeline/README.md#plan).
 
 <a id="robots"></a>
-## 5. Fractal, DROID and batch runs
+## 5. Camera settings and batch runs
 
-**Fractal** uses `observation.images.image` at 3 Hz. Bridge uses `observation.images.image_0` at 5 Hz. For Fractal, substitute `fractal` in the inspect, inventory and build commands, use its own source root, inventory, IDs and output folder, and point the checker to that same root.
+**Google Robot** uses `observation.images.image` at 3 Hz. Bridge uses `observation.images.image_0` at 5 Hz. Substitute `fractal` in the inspect, inventory and build commands, use its own source root, inventory, IDs and output folder, and point the checker to that same root.
 
 **DROID** needs calibrated multiview depth and hand-eye evidence. The 5 Hz subset samples source frames 0, 3, 6 and so on from 15 Hz recordings. Preserve the episode map. Use the helper commands below to inspect the required manifests and input formats.
 
@@ -145,7 +145,7 @@ for tool in build_droid_5hz_subset build_droid_robointer_index \
 done
 ```
 
-Set `SPAVLA_DROID_CANDIDATE_MANIFEST`, `SPAVLA_DROID_ROBOINTER_INDEX`, `SPAVLA_ROBOINTER_LMDB`, `SPAVLA_ROBOINTER_SEGMENTATION_MAPPING` and `SPAVLA_ROBOINTER_SEGMENTATION_ROOT` according to [pipeline_config.py](annotator/configs/pipeline_config.py). Start `serve.py` with `--droid` to omit DA3, then use `scene_graph.py build droid` with the 5 Hz root and corresponding inventory. The supplied checker targets Bridge and Fractal. For DROID use the native runner's evaluation and keep the original three streams and verified camera bindings for QA.
+Set `SPAVLA_DROID_CANDIDATE_MANIFEST`, `SPAVLA_DROID_ROBOINTER_INDEX`, `SPAVLA_ROBOINTER_LMDB`, `SPAVLA_ROBOINTER_SEGMENTATION_MAPPING` and `SPAVLA_ROBOINTER_SEGMENTATION_ROOT` according to [pipeline_config.py](annotator/configs/pipeline_config.py). Start `serve.py` with `--droid` to omit DA3, then use `scene_graph.py build droid` with the 5 Hz root and corresponding inventory. The supplied checker targets Bridge and Google Robot. For DROID use the native runner's evaluation and keep the original three streams and verified camera bindings for QA.
 
 For larger partitions set `SPAVLA_BRIDGE_DATASET` or `SPAVLA_FRACTAL_DATASET` and `SPAVLA_OBJECT_LIST_PATH`. Run `python -m annotator.scripts.run_scene_graph_v3_bridge_eval --help` for range and scheduling options. Use one output directory per partition.
 

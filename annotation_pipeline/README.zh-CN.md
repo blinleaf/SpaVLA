@@ -65,14 +65,14 @@ python pipeline.py pack bridge "$WORK/replayed" "$WORK/bridge.zip"
 <a id="pool"></a>
 ## 3. 构建标准化标注池
 
-使用新的输出路径。在 Bridge 或 Fractal 的 `--archive` 之后可以传入一个或多个 ZIP。请根据上游几何数据的生成方式选择距离模式。导入器会核对任务、源路径、相机、帧编号和轨迹长度。
+使用新的输出路径。在 Bridge 或 Google Robot 的 `--archive` 之后可以传入一个或多个 ZIP。请根据上游几何数据的生成方式选择距离模式。导入器会核对任务、源路径、相机、帧编号和轨迹长度。
 
 | 几何数据来源 | 模式 | 处理方式 |
 | --- | --- | --- |
-| Bridge 或 Fractal 的 DA3 原始距离 | `raw-da3` | 用原始测量值更新距离问答及选项，并保留原始问答池。 |
+| Bridge 或 Google Robot 的 DA3 原始距离 | `raw-da3` | 用原始测量值更新距离问答及选项，并保留原始问答池。 |
 | 已完成公制标定的距离 | `calibrated` | 保留提交的数值。 |
 
-对于 Bridge 和 Fractal，`raw-da3` 对标有 `metric.verified = false` 的距离执行一次焦距校正。已校验的测量值和机器人动作保持不变。更换相机时先核对相机内参。
+对于 Bridge 和 Google Robot，`raw-da3` 对标有 `metric.verified = false` 的距离执行一次焦距校正。已校验的测量值和机器人动作保持不变。更换相机时先核对相机内参。
 
 ```bash
 python pipeline.py pool bridge --root "$BRIDGE_ROOT" --archive "$WORK/bridge.zip" \
@@ -80,13 +80,13 @@ python pipeline.py pool bridge --root "$BRIDGE_ROOT" --archive "$WORK/bridge.zip
 ```
 
 <a id="robots"></a>
-## 4. 可选的 Fractal 和 DROID 数据
+## 4. 其他数据源
 
 仅处理 Bridge 时直接进入[导出](#export)。多数据集规划使用 [three_datasets.yaml](configs/three_datasets.yaml)，导出使用 [three_sources.json](configs/three_sources.json)。建议复制一份配置，移除未使用的条目，并在当前环境中设置所有引用的路径。
 
 | 输入 | 所需变量与约定 |
 | --- | --- |
-| Fractal | `FRACTAL_ROOT`、`$WORK/graphs/fractal` 及相机 `observation.images.image` |
+| Google Robot | `FRACTAL_ROOT`、`$WORK/graphs/fractal` 及相机 `observation.images.image` |
 | DROID 问答规划 | `DROID_15HZ` 对应三路原始视频，还需 `DROID_GRAPHS`、`DROID_MAP` 及含已验证左右相机绑定的 `DROID_SIDES` |
 | DROID 标注整理 | `DROID_5HZ` 中应有 `meta/source_episode_map.jsonl`。检查 3 比 1 的帧映射并复查被隔离的源编号。 |
 
@@ -97,7 +97,7 @@ python pipeline.py pool droid --root "$DROID_5HZ" --archive "$WORK/droid.zip" \
   --output "$WORK/pools/droid"
 ```
 
-**可选的 Fractal 问答。** [三源配置](configs/three_sources.json)默认读取三个空间问答池。565,305 条问答中还包括 5,687 条 Fractal 动作决策问答。已有对应标注包时，用以下命令导入，导出和校验时选择 [three_sources_with_actions.json](configs/three_sources_with_actions.json)。
+**动作决策问答。** [三源配置](configs/three_sources.json)默认读取三个空间问答池。565,305 条问答中还包括 5,687 条动作决策问答。已有对应标注包时，用以下命令导入，导出和校验时选择 [three_sources_with_actions.json](configs/three_sources_with_actions.json)。
 
 ```bash
 python pipeline.py pool fractal_sol --root "$FRACTAL_ROOT" --archive "$WORK/fractal-sol.zip" \
@@ -121,7 +121,7 @@ python pipeline.py export --sources configs/sources.json \
 cat "$WORK/release/VALIDATED"
 ```
 
-上例每种机器人最多导出 3 条轨迹。全量导出时去掉 `--limit 3` 并使用新目录。导出含 Fractal 动作决策问答的完整数据集时，使用 `--sources configs/three_sources_with_actions.json --expected-qa 565305`。
+上例每种机器人最多导出 3 条轨迹。全量导出时去掉 `--limit 3` 并使用新目录。导出含动作决策问答的完整数据集时，使用 `--sources configs/three_sources_with_actions.json --expected-qa 565305`。
 
 导出脚本先构建 v2.1，再转换为 v3.0。脚本用对应的加载器分别校验两个版本，比对通过后写入 `VALIDATED`。`build/` 保存本地源路径和校验报告。`v3.0/` 和 `v2.1/` 均可用于[训练](../model/README.zh-CN.md#training)。
 
