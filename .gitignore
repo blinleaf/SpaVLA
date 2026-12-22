@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.env*
+.pytest_cache/
+*.log
+*.sock
+*.zip
+/data/
+/runs/
+/work/
+outputs/
+/weights/
+
+/paths.local.sh

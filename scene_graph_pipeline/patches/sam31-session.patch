@@ -1,0 +1,65 @@
+diff --git a/sam3/model/sam3_base_predictor.py b/sam3/model/sam3_base_predictor.py
+index 60885ef..ad2c7c9 100644
+--- a/sam3/model/sam3_base_predictor.py
++++ b/sam3/model/sam3_base_predictor.py
+@@ -133,7 +133,21 @@ class Sam3BasePredictor:
+             init_kwargs["async_loading_frames"] = self.async_loading_frames
+         if hasattr(self, "video_loader_type"):
+             init_kwargs["video_loader_type"] = self.video_loader_type
+-        inference_state = self.model.init_state(**init_kwargs)
++        # SAM3 and SAM3.1 expose the same predictor RPC but their model-level
++        # ``init_state`` signatures are not identical.  In particular, the
++        # multiplex implementation currently does not accept
++        # ``offload_state_to_cpu``.  Filter optional adapter arguments exactly
++        # as ``add_prompt`` and ``propagate_in_video`` do below so a public RPC
++        # option cannot make an otherwise supported model fail at runtime.
++        import inspect
++
++        init_signature = inspect.signature(self.model.init_state)
++        valid_init_kwargs = {
++            key: value
++            for key, value in init_kwargs.items()
++            if key in init_signature.parameters
++        }
++        inference_state = self.model.init_state(**valid_init_kwargs)
+ 
+         if not session_id:
+             session_id = str(uuid.uuid4())
+diff --git a/sam3/model_builder.py b/sam3/model_builder.py
+index 602906b..39e61eb 100644
+--- a/sam3/model_builder.py
++++ b/sam3/model_builder.py
+@@ -806,9 +806,14 @@ def build_sam3_video_model(
+             ckpt, strict=strict_state_dict_loading
+         )
+         if missing_keys:
+-            print(f"Missing keys: {missing_keys}")
++            print(
++                f"Missing keys ({len(missing_keys)}): {missing_keys[:10]}..."
++            )
+         if unexpected_keys:
+-            print(f"Unexpected keys: {unexpected_keys}")
++            print(
++                f"Unexpected keys ({len(unexpected_keys)}): "
++                f"{unexpected_keys[:10]}..."
++            )
+ 
+     model.to(device=device)
+     return model
+@@ -1059,9 +1064,14 @@ def build_sam3_multiplex_video_model(
+             ckpt, strict=strict_state_dict_loading
+         )
+         if missing_keys:
+-            print(f"Missing keys: {missing_keys}")
++            print(
++                f"Missing keys ({len(missing_keys)}): {missing_keys[:10]}..."
++            )
+         if unexpected_keys:
+-            print(f"Unexpected keys: {unexpected_keys}")
++            print(
++                f"Unexpected keys ({len(unexpected_keys)}): "
++                f"{unexpected_keys[:10]}..."
++            )
+ 
+     model.to(device=device)
+     return model

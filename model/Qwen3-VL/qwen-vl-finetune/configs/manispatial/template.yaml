@@ -1,0 +1,221 @@
+# Run scripts/prepare_manispatial.py to set the dataset paths.
+# The two instruction weights select the demonstration prompt and the
+# spatial manipulation prompt (2.1), respectively. Missing manipulation
+# prompts fall back to the demonstration. Scene QA (2.2) stays in the export
+# and is excluded from this fine-tuning sampler.
+data_root_dir: .
+ann_root_dir: .
+lerobot_version: v3.0
+action_mode: abs
+video_backend: pyav
+include_state: false
+conversation_template: '{lang}'
+datasets:
+- name: ManiSpatial-565K-fractal
+  robot_type: generic
+  delete_pause_frame: false
+  action_semantics:
+    source: next_state_transition
+    translation: cartesian_delta_meters
+    rotation: world_frame_rotvec_log_r_next_r_now_inverse
+    terminal_first_six: zero_no_future_transition
+    gripper: absolute_open_1_closed_0_same_timestep_source_command
+    control_frequency_hz: 3
+  spatial_instruction:
+    episode_jsonl: ManiSpatial-565K-fractal/spatial.jsonl
+    probabilities:
+    - 0.2
+    - 0.8
+    seed: 42
+    episode_partition: annotated
+    window_repeats: 1
+  custom_config:
+    video_keys:
+    - video.image
+    state_keys:
+    - state.x
+    - state.y
+    - state.z
+    - state.rx
+    - state.ry
+    - state.rz
+    - state.rw
+    - state.gripper
+    action_keys:
+    - action.x
+    - action.y
+    - action.z
+    - action.roll
+    - action.pitch
+    - action.yaw
+    - action.gripper
+    language_keys:
+    - annotation.human.action.task_description
+    normalization_modes:
+      action.x: q99
+      action.y: q99
+      action.z: q99
+      action.roll: q99
+      action.pitch: q99
+      action.yaw: q99
+      action.gripper: q99
+  observation_indices:
+  - 0
+  action_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  state_indices:
+  - 0
+- name: ManiSpatial-565K-bridge
+  robot_type: generic
+  delete_pause_frame: false
+  action_semantics:
+    source: next_state_transition
+    translation: cartesian_delta_meters
+    rotation: world_frame_rotvec_log_r_next_r_now_inverse
+    terminal_first_six: zero_no_future_transition
+    gripper: absolute_open_1_closed_0_same_timestep_source_command
+    control_frequency_hz: 5
+  spatial_instruction:
+    episode_jsonl: ManiSpatial-565K-bridge/spatial.jsonl
+    probabilities:
+    - 0.2
+    - 0.8
+    seed: 42
+    episode_partition: annotated
+    window_repeats: 1
+  custom_config:
+    video_keys:
+    - video.image_0
+    state_keys:
+    - state.x
+    - state.y
+    - state.z
+    - state.roll
+    - state.pitch
+    - state.yaw
+    - state.pad
+    - state.gripper
+    action_keys:
+    - action.x
+    - action.y
+    - action.z
+    - action.roll
+    - action.pitch
+    - action.yaw
+    - action.gripper
+    language_keys:
+    - annotation.human.action.task_description
+    normalization_modes:
+      action.x: q99
+      action.y: q99
+      action.z: q99
+      action.roll: q99
+      action.pitch: q99
+      action.yaw: q99
+      action.gripper: q99
+  observation_indices:
+  - 0
+  action_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  state_indices:
+  - 0
+- name: ManiSpatial-565K-droid
+  robot_type: generic
+  delete_pause_frame: false
+  action_semantics:
+    source: next_selected_state_transition_5hz
+    translation: world_cartesian_delta_meters
+    rotation: world_frame_rotvec_log_r_next_r_now_inverse
+    terminal_first_six: last_action_uses_dropped_final_selected_state
+    gripper: continuous_open_1_closed_0_same_timestep_source_command
+    control_frequency_hz: 5
+  spatial_instruction:
+    episode_jsonl: ManiSpatial-565K-droid/spatial.jsonl
+    probabilities:
+    - 0.2
+    - 0.8
+    seed: 42
+    episode_partition: annotated
+    window_repeats: 1
+  custom_config:
+    video_keys:
+    - video.exterior_image_1_left
+    - video.exterior_image_2_left
+    state_keys:
+    - state.x
+    - state.y
+    - state.z
+    - state.roll
+    - state.pitch
+    - state.yaw
+    - state.pad
+    - state.gripper
+    action_keys:
+    - action.x
+    - action.y
+    - action.z
+    - action.roll
+    - action.pitch
+    - action.yaw
+    - action.gripper
+    language_keys:
+    - annotation.human.action.task_description
+    normalization_modes:
+      action.x: q99
+      action.y: q99
+      action.z: q99
+      action.roll: q99
+      action.pitch: q99
+      action.yaw: q99
+      action.gripper: q99
+  observation_indices:
+  - 0
+  action_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  state_indices:
+  - 0

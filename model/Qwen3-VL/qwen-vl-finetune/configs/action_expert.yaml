@@ -1,0 +1,24 @@
+# SpaVLA action expert for inference and fine-tuning.
+hidden_size: 768
+intermediate_size: 2304
+
+action_dim: 7
+max_action_dim: 32
+state_dim: 8
+max_state_dim: 32
+n_action_steps: 16
+
+flow_loss_weight: 1.0
+flow_loss_type: l1
+lm_loss_weight: 0.1
+repeated_diffusion_steps: 4
+
+use_ki: false
+
+enable_dino: true
+dino_model_path: facebook/dinov2-large
+tune_dino: false
+
+num_scene_tokens: 64
+scene_resampler_depth: 4
+scene_resampler_heads: 8

@@ -1,0 +1,22 @@
+{
+  "episode_000001": {
+    "episode_index": 1,
+    "task_instruction": "put the blue cube on the right side of the table on top of the rectangular block",
+    "num_frames": 45,
+    "frame_indices": [
+      0,
+      15,
+      30,
+      44
+    ],
+    "surface_description": "light brown wooden table with smooth texture",
+    "objects": [
+      "blue cube",
+      "red hexagonal cup",
+      "white cylindrical block",
+      "rectangular block",
+      "wooden table"
+    ],
+    "interaction_object": "blue cube"
+  }
+}

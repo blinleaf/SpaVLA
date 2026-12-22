@@ -1,0 +1,15 @@
+# Remove datasets you do not use. Set all referenced variables to absolute paths.
+version: 1
+datasets:
+  bridge:
+    lerobot_root: ${BRIDGE_ROOT}
+    scene_graph_root: ${WORK}/graphs/bridge
+  fractal:
+    lerobot_root: ${FRACTAL_ROOT}
+    scene_graph_root: ${WORK}/graphs/fractal
+  droid:
+    lerobot_root: ${DROID_15HZ}
+    scene_graph_root: ${DROID_GRAPHS}
+    source_episode_map: ${DROID_MAP}
+    camera_view_sides: ${DROID_SIDES}
+    camera: left_view

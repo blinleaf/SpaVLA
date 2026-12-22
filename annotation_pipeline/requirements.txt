@@ -1,0 +1,7 @@
+numpy>=1.26,<2
+Pillow>=11,<12
+av>=15,<16
+PyYAML>=6.0
+pyarrow>=15
+openai>=1.100,<3
+jsonschema>=4.23

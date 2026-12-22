@@ -1,0 +1,6 @@
+version: 1
+datasets:
+  bridge:
+    lerobot_root: ${BRIDGE_ROOT}
+    scene_graph_root: ${WORK}/graphs/bridge
+    scene_graph_layout: flat

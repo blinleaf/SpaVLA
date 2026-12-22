@@ -1,0 +1,4 @@
+# Python 3.11
+lerobot==0.3.3
+datasets==3.6.0
+av==15.1.0

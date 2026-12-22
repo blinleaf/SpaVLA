@@ -1,0 +1,16 @@
+SpaVLA
+Copyright 2026 SpaVLA Authors
+
+This repository builds upon and includes modified components from:
+- Qwen3-VL (https://github.com/QwenLM/Qwen3-VL), licensed under the Apache License, Version 2.0.
+- HuggingFace Transformers (https://github.com/huggingface/transformers), licensed under the Apache License, Version 2.0.
+- VGGT (https://github.com/facebookresearch/vggt) and DINOv2 (https://github.com/facebookresearch/dinov2).
+
+The scene graph package includes compatibility patches for Depth Anything 3
+(https://github.com/ByteDance-Seed/Depth-Anything-3) and SAM 3
+(https://github.com/facebookresearch/sam3). Upstream components and their
+weights remain subject to their respective license terms.
+
+The evaluation runner in model/evaluation is adapted from SimplerEnv-Spatial
+(https://github.com/blinleaf/SimplerEnv-Spatial). See model/evaluation/LICENSE
+for the MIT license and copyright notice.

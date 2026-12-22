@@ -1,0 +1,8 @@
+{
+  "bridge": {"root": "${BRIDGE_ROOT}", "spatial": "${WORK}/pools/bridge"},
+  "fractal": {
+    "root": "${FRACTAL_ROOT}",
+    "spatial": "${WORK}/pools/fractal"
+  },
+  "droid": {"root": "${DROID_5HZ}", "spatial": "${WORK}/pools/droid"}
+}

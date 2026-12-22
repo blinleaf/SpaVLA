@@ -1,0 +1,10 @@
+# Python 3.12
+lerobot==0.7.0
+datasets==4.8.4
+av==17.0.0
+pandas>=2.2,<3
+pyarrow>=21,<30
+jsonlines==4.0.0
+torch==2.9.0
+torchvision==0.24.0
+torchcodec==0.8.0

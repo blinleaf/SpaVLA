@@ -1,0 +1,94 @@
+{
+  "state": {
+    "x": {
+      "start": 0,
+      "end": 1,
+      "absolute": true
+    },
+    "y": {
+      "start": 1,
+      "end": 2,
+      "absolute": true
+    },
+    "z": {
+      "start": 2,
+      "end": 3,
+      "absolute": true
+    },
+    "roll": {
+      "start": 3,
+      "end": 4,
+      "absolute": true
+    },
+    "pitch": {
+      "start": 4,
+      "end": 5,
+      "absolute": true
+    },
+    "yaw": {
+      "start": 5,
+      "end": 6,
+      "absolute": true
+    },
+    "pad": {
+      "start": 6,
+      "end": 7,
+      "absolute": true
+    },
+    "gripper": {
+      "start": 7,
+      "end": 8,
+      "absolute": true
+    }
+  },
+  "action": {
+    "x": {
+      "start": 0,
+      "end": 1,
+      "absolute": false
+    },
+    "y": {
+      "start": 1,
+      "end": 2,
+      "absolute": false
+    },
+    "z": {
+      "start": 2,
+      "end": 3,
+      "absolute": false
+    },
+    "roll": {
+      "start": 3,
+      "end": 4,
+      "absolute": false
+    },
+    "pitch": {
+      "start": 4,
+      "end": 5,
+      "absolute": false
+    },
+    "yaw": {
+      "start": 5,
+      "end": 6,
+      "absolute": false
+    },
+    "gripper": {
+      "start": 6,
+      "end": 7,
+      "absolute": true
+    }
+  },
+  "video": {
+    "exterior_image_1_left": {
+      "original_key": "observation.images.exterior_image_1_left"
+    },
+    "exterior_image_2_left": {
+      "original_key": "observation.images.exterior_image_2_left"
+    }
+  },
+  "annotation": {
+    "human.action.task_description": {
+      "original_key": "task_index"
+    }
+  }
+}

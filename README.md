@@ -9,16 +9,45 @@
 
 ![SpaVLA teaser](assets/teaser.jpg)
 
-Official code repository for **SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation**.
+English · [简体中文](README.zh-CN.md) · [Documentation](https://blinleaf.github.io/spavla/docs/#en-home) · [Quickstart](TUTORIAL.md) · [Downloads](TUTORIAL.md#downloads)
 
-## Release Status
+SpaVLA uses 3D geometry to turn spatial instructions into robot actions. Both the vision-language model and the action expert use multi-level geometric features extracted from RGB images. In spatial mode the model answers “Which object?” or “Where should it go?” on the first frame. The policy then uses that answer and the latest image to plan each new action chunk.
 
-- [x] **Paper**: Available on [arXiv (2612.11628)](https://arxiv.org/abs/2612.11628)
-- [x] **Project Page & Videos**: [blinleaf.github.io/spavla](https://blinleaf.github.io/spavla/)
-- [x] **Blog Post**: [blinleaf.github.io/blog/2026/spavla](https://blinleaf.github.io/blog/2026/spavla/)
-- [x] **SimplerEnv-Spatial Benchmark**: Released at [blinleaf/SimplerEnv-Spatial](https://github.com/blinleaf/SimplerEnv-Spatial)
-- [ ] **Training & Inference Code**: Final code cleanup and documentation in progress — coming soon.
-- [ ] **SpaVLA-6B Checkpoints & ManiSpatial-565K Dataset**: Uploading to Hugging Face ([SpaVLA-6B](https://huggingface.co/binwang02/SpaVLA-6B), [ManiSpatial-565K](https://huggingface.co/datasets/binwang02/ManiSpatial-565K)) — coming soon.
+## Run SpaVLA
+
+[Set up the environment and files](TUTORIAL.md#paths) once. From the repository root, run the command for your task.
+
+| Task | Command | What to look for |
+| --- | --- | --- |
+| [Predict on a Fractal frame](model/README.md#inference) | `bash run.sh demo` | The first-frame answer and four 7D actions |
+| [Fine-tune on Fractal](model/README.md#training) | `bash run.sh train-smoke` | Loss and gradient norm for one training step |
+| [Evaluate SpaVLA](model/README.md#evaluation) | `bash run.sh eval` | Success rates across 20 tasks and 1,440 episodes |
+| [Build a scene graph](scene_graph_pipeline/README.md#quick) | `bash run.sh graph` | A graph, instance masks and a validation report |
+
+To use an image of your own, pass [an image and a prompt](model/README.md#client). To add spatial supervision to your demonstrations, follow [annotation and export](annotation_pipeline/README.md).
+
+## How the three modules fit together
+
+```text
+RGB + actions + states + object names
+             │
+             ▼
+scene_graph_pipeline/ ── JSON + NPZ ──▶ annotation_pipeline/
+                                              │
+                                       LeRobot v3.0 / v2.1
+                                              │
+ManiSpatial-565K ──────────────────────────────┴──▶ model/ ──▶ actions
+```
+
+ManiSpatial-565K links 565,305 questions to 54,000 robot demonstrations. A question references a trajectory, camera and frame indices. If you have the dataset, you can start in `model/`. If you are generating new data, follow [one Bridge recording from video to graph](TUTORIAL.md#bridge).
+
+| Source | Episodes | QA pairs | Training rate |
+| --- | ---: | ---: | ---: |
+| Bridge | 21,025 | 211,689 | 5 Hz |
+| Fractal | 29,047 | 323,545 | 3 Hz |
+| DROID | 3,928 | 30,071 | 5 Hz |
+
+The code is licensed under [Apache 2.0](LICENSE) and the ManiSpatial QA annotations under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [NOTICE](NOTICE) and the upstream terms for external models, patches and datasets.
 
 ## Citation
 

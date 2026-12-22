@@ -1,0 +1,14 @@
+SpaVLA
+Copyright 2026 SpaVLA Authors
+
+This repository builds upon and includes modified components from:
+- Qwen3-VL (https://github.com/QwenLM/Qwen3-VL), licensed under the Apache License, Version 2.0.
+- HuggingFace Transformers (https://github.com/huggingface/transformers), licensed under the Apache License, Version 2.0.
+- VGGT (https://github.com/facebookresearch/vggt) and DINOv2 (https://github.com/facebookresearch/dinov2).
+
+The image in examples/fractal.png is the decoded first frame of RT-1
+(Fractal) source episode 2 by Brohan et al., via Open X-Embodiment.
+https://robotics-transformer1.github.io/
+https://github.com/google-deepmind/open_x_embodiment#license-and-disclaimer
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/

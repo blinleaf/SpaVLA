@@ -1,0 +1,587 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Spatial QA delivery v1",
+  "description": "Structural delivery format only. Not a semantic validator; no production QA rejection is introduced.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset",
+    "episode_idx",
+    "episode_key",
+    "language",
+    "status",
+    "success",
+    "delivery_status",
+    "original_instruction",
+    "source",
+    "frames",
+    "qa_pairs",
+    "summary",
+    "error",
+    "provenance",
+    "audit"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "spatial_qa_delivery_v1"
+    },
+    "dataset": {
+      "enum": [
+        "bridge",
+        "fractal",
+        "droid"
+      ]
+    },
+    "episode_idx": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "episode_key": {
+      "type": "string"
+    },
+    "language": {
+      "const": "en"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "partial",
+        "ineligible",
+        "pipeline_error",
+        "dry_run"
+      ]
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "delivery_status": {
+      "enum": [
+        "target_met",
+        "within_evidence_soft_range",
+        "evidence_limited",
+        null
+      ]
+    },
+    "original_instruction": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lerobot",
+        "scene_graph"
+      ],
+      "properties": {
+        "multiview": {
+          "description": "Droid provenance. Per-camera rgb_video is relative to source.lerobot.root; the episode map is an independent configured path.",
+          "type": "object",
+          "required": ["primary_camera", "annotation_primary_camera", "videos", "frame_mapping", "source_episode_map", "source_episode_map_sha256"],
+          "properties": {
+            "primary_camera": {"enum": ["ext1_cam", "ext2_cam"]},
+            "view_assignment": {
+              "type": "object",
+              "required": ["left_view", "right_view", "wrist_view", "camera_order", "snapshot_path", "snapshot_sha256"],
+              "properties": {
+                "left_view": {"enum": ["ext1_cam", "ext2_cam"]},
+                "right_view": {"enum": ["ext1_cam", "ext2_cam"]},
+                "wrist_view": {"const": "wrist_cam"},
+                "camera_order": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true},
+                "snapshot_path": {"type": "string"},
+                "snapshot_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+              }
+            },
+            "annotation_primary_camera": {"enum": ["ext1_cam", "ext2_cam"]},
+            "source_episode_map": {"type": "string"},
+            "source_episode_map_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "videos": {
+              "type": "object", "additionalProperties": false,
+              "required": ["ext1_cam", "ext2_cam", "wrist_cam"],
+              "properties": {
+                "ext1_cam": {"$ref": "#/$defs/droid_video"},
+                "ext2_cam": {"$ref": "#/$defs/droid_video"},
+                "wrist_cam": {"$ref": "#/$defs/droid_video"}
+              }
+            },
+            "frame_mapping": {
+              "type": "object",
+              "required": ["annotation_fps", "source_fps", "annotation_frame_indices", "source_frame_indices", "subset_episode_index", "source_episode_index"],
+              "properties": {
+                "annotation_fps": {"const": 5}, "source_fps": {"const": 15},
+                "annotation_frame_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+                "source_frame_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+                "subset_episode_index": {"type": "integer", "minimum": 0},
+                "source_episode_index": {"type": "integer", "minimum": 0}
+              }
+            }
+          }
+        },
+        "lerobot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "root",
+            "video",
+            "camera"
+          ],
+          "properties": {
+            "root": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "video": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "camera": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "scene_graph": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "root",
+            "layout",
+            "annotation",
+            "masks"
+          ],
+          "properties": {
+            "root": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "layout": {
+              "enum": [
+                "flat",
+                "sharded",
+                null
+              ]
+            },
+            "annotation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "masks": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "frames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "indexing",
+        "before",
+        "midpoint_auxiliary",
+        "after"
+      ],
+      "properties": {
+        "annotation_fps": {"const": 5},
+        "source_fps": {"const": 15},
+        "reference_camera": {"enum": ["ext1_cam", "ext2_cam"]},
+        "reference_camera_scope": {"enum": ["first_display_column_only", "legacy_direction_reference"]},
+        "direction_reference_frame": {"enum": ["robot_operating_frame", "legacy_camera_view"]},
+        "source_video_indices": {
+          "type": "object", "additionalProperties": false,
+          "required": ["before", "midpoint_auxiliary", "after"],
+          "properties": {
+            "before": {"type": ["integer", "null"], "minimum": 0},
+            "midpoint_auxiliary": {"type": ["integer", "null"], "minimum": 0},
+            "after": {"type": ["integer", "null"], "minimum": 0}
+          }
+        },
+        "indexing": {
+          "const": "zero_based"
+        },
+        "before": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "midpoint_auxiliary": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "after": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "qa_pairs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/qa_pair"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qa_count",
+        "operation_count",
+        "scene_count",
+        "reserve_count",
+        "refused_count",
+        "planning_unavailable_count"
+      ],
+      "properties": {
+        "qa_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operation_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scene_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reserve_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "refused_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "planning_unavailable_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stage",
+            "type",
+            "message",
+            "reasons"
+          ],
+          "properties": {
+            "stage": {
+              "enum": [
+                "pipeline",
+                "input_eligibility",
+                "annotation"
+              ]
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "message": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model",
+        "reasoning_effort",
+        "prompt_file",
+        "prompt_sha256",
+        "input_config_sha256",
+        "validation_mode",
+        "acceptance_is_correctness_score"
+      ],
+      "properties": {
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasoning_effort": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input_config_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validation_mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "acceptance_is_correctness_score": {
+          "const": false
+        }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path_base",
+        "record",
+        "request",
+        "reply",
+        "error"
+      ],
+      "properties": {
+        "path_base": {
+          "const": "run_root"
+        },
+        "record": {
+          "type": "string"
+        },
+        "request": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reply": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "droid_video": {
+      "type": "object", "additionalProperties": false,
+      "required": ["camera", "rgb_video", "role"],
+      "properties": {
+        "camera": {"type": "string"}, "rgb_video": {"type": "string"},
+        "role": {"enum": ["primary_direction_reference", "fixed_auxiliary", "moving_auxiliary", "fixed_multiview_evidence", "moving_multiview_evidence"]}
+      }
+    },
+    "qa_pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "task_family",
+        "category",
+        "subtype",
+        "format",
+        "frame_indices",
+        "question",
+        "answer",
+        "options",
+        "accepted",
+        "metric"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "task_family": {
+          "enum": [
+            "spatial_operation_instruction",
+            "spatial_relation_qa"
+          ]
+        },
+        "category": {
+          "type": "string"
+        },
+        "subtype": {
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "instruction",
+            "direct_answer",
+            "single_choice"
+          ]
+        },
+        "frame_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "question": {
+          "type": "string"
+        },
+        "answer": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "text"
+            ],
+            "properties": {
+              "label": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  null
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "accepted": {
+          "const": true
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "value",
+                "unit",
+                "interval",
+                "verified",
+                "quality",
+                "source"
+              ],
+              "properties": {
+                "kind": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "const": "cm"
+                },
+                "interval": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  ]
+                },
+                "verified": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "quality": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "source": {
+                  "const": "upstream_scene_graph"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
